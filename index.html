@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDLIFE // Ko'p Tarmoqli Zamonaviy Klinika</title>
+    <style>
+        /* =========================================================
+           1. TIBBIY DIZAYN TIZIMI VA O'ZGARUVCHILAR
+           ========================================================= */
+        :root {
+            --teal-primary: #0d9488;
+            --teal-dark: #0f766e;
+            --teal-light: #ccfbf1;
+            --teal-mint: #f0fdfa;
+            --navy-deep: #0f172a;
+            --navy-slate: #334155;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --border-light: #e2e8f0;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 40px -10px rgba(13, 148, 136, 0.16);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--navy-deep);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* =========================================================
+           2. YUQORI AXBOROT VA NAVIGATSIYA PANELI
+           ========================================================= */
+        .top-emergency-bar {
+            background: var(--navy-deep);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 0.45rem 1.5rem;
+        }
+
+        .top-bar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .live-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #99f6e4;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .hotline-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .hotline-badge {
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        header.main-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--navy-deep);
+        }
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--teal-primary), var(--teal-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: 0 6px 15px rgba(13, 148, 136, 0.3);
+        }
+
+        .logo-text strong {
+            display: block;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            color: var(--navy-deep);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--teal-primary);
+            font-weight: 600;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--navy-slate);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--teal-mint);
+            color: var(--teal-primary);
+        }
+
+        .nav-btn.active {
+            background: var(--teal-primary);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+        }
+
+        .badge-count {
+            background: var(--warning);
+            color: var(--navy-deep);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 12px;
+        }
+
+        /* =========================================================
+           3. ASOSIY KONTENT VA BO'LIMLAR
+           ========================================================= */
+        .main-wrapper {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Umumiy tugmalar */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--teal-primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            border-color: var(--border-light);
+            color: var(--navy-deep);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--teal-primary);
+            color: var(--teal-primary);
+            background: var(--teal-mint);
+        }
+
+        .btn-danger-soft {
+            background: #fef2f2;
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .btn-danger-soft:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        /* =========================================================
+           4. BOSH SAHIFA: HERO BANNER VA SYMPTOM CHECKER
+           ========================================================= */
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.28), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 0.95rem;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            color: #99f6e4;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 2.45rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 1.35rem;
+            border-radius: 16px;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.75rem;
+            color: #5eead4;
+            font-weight: 800;
+        }
+
+        .stat-box span {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        /* Interaktiv Alomatlar Bo'yicha Shifokor Topish (Symptom Checker) */
+        .symptom-widget {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .section-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title-row h2 {
+            font-size: 1.55rem;
+            color: var(--navy-deep);
+        }
+
+        .section-title-row p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .symptom-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .symptom-chip {
+            background: var(--bg-body);
+            border: 1.5px solid var(--border-light);
+            padding: 0.65rem 1.15rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy-slate);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .symptom-chip:hover {
+            border-color: var(--teal-primary);
+            background: var(--teal-mint);
+        }
+
+        .symptom-chip.selected {
+            background: var(--teal-primary);
+            color: var(--white);
+            border-color: var(--teal-primary);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+        }
+
+        .symptom-result-box {
+            background: var(--teal-mint);
+            border: 1.5px solid #99f6e4;
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .rec-info h3 {
+            color: var(--teal-dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .rec-tips {
+            font-size: 0.9rem;
+            color: var(--navy-slate);
+            margin-top: 0.4rem;
+        }
+
+        /* Afzalliklar kartalari */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--teal-primary);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--teal-mint);
+            color: var(--teal-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* =========================================================
+           5. SHIFOKORLAR KATALOGI (DOCTORS DIRECTORY)
+           ========================================================= */
+        .filter-toolbar {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.15rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dept-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .filter-pill {
+            background: var(--bg-body);
+            border: 1px solid var(--border-light);
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy-slate);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--teal-primary);
+            color: var(--white);
+            border-color: var(--teal-primary);
+        }
+
+        .search-input {
+            padding: 0.6rem 1rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            min-width: 250px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--teal-primary);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .doctor-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--teal-primary);
+        }
+
+        .doc-top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-avatar {
+            width: 66px;
+            height: 66px;
+            border-radius: 16px;
+            background: var(--teal-mint);
+            border: 2px solid var(--teal-light);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc-spec-tag {
+            display: inline-block;
+            background: var(--teal-mint);
+            color: var(--teal-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+        }
+
+        .doc-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+
+        .doc-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            background: var(--bg-body);
+            padding: 0.75rem;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            margin-bottom: 1rem;
+        }
+
+        .doc-meta div span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+        }
+
+        .doc-meta div strong {
+            color: var(--navy-deep);
+        }
+
+        /* =========================================================
+           6. XIZMATLAR VA CHECK-UP KALKULYATORI
+           ========================================================= */
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 0.85fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .service-item {
+            background: var(--white);
+            border: 1.5px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s;
+        }
+
+        .service-item.in-cart {
+            border-color: var(--teal-primary);
+            background: var(--teal-mint);
+        }
+
+        .srv-cat {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--teal-primary);
+            font-weight: 700;
+        }
+
+        .srv-title {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+
+        .srv-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .srv-price-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .srv-price {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--navy-deep);
+            white-space: nowrap;
+        }
+
+        .calculator-card {
+            background: var(--white);
+            border: 2px solid var(--teal-primary);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 90px;
+        }
+
+        .cart-items-list {
+            max-height: 280px;
+            overflow-y: auto;
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-body);
+            padding: 0.55rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.86rem;
+        }
+
+        .calc-summary {
+            border-top: 1px dashed var(--border-light);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.92rem;
+        }
+
+        .calc-total {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--teal-dark);
+        }
+
+        /* =========================================================
+           7. ONLAYN QABULGA YOZILISH (BOOKING FORM)
+           ========================================================= */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 1.5rem;
+        }
+
+        .form-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--navy-slate);
+        }
+
+        .form-control {
+            padding: 0.7rem 0.95rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--teal-primary);
+        }
+
+        .time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.55rem;
+            margin-top: 0.35rem;
+        }
+
+        .time-slot {
+            padding: 0.55rem 0.3rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-light);
+            background: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .time-slot:hover:not(.booked) {
+            border-color: var(--teal-primary);
+            background: var(--teal-mint);
+        }
+
+        .time-slot.selected {
+            background: var(--teal-primary);
+            color: var(--white);
+            border-color: var(--teal-primary);
+        }
+
+        .time-slot.booked {
+            background: #f1f5f9;
+            color: #94a3b8;
+            text-decoration: line-through;
+            cursor: not-allowed;
+        }
+
+        /* Jonli Talon Ko'rinishi */
+        .ticket-preview-card {
+            background: linear-gradient(165deg, #ffffff 0%, #f0fdfa 100%);
+            border: 2px dashed var(--teal-primary);
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid rgba(203, 213, 225, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .ticket-row span:first-child {
+            color: var(--text-muted);
+        }
+
+        .ticket-row strong {
+            color: var(--navy-deep);
+            text-align: right;
+        }
+
+        /* =========================================================
+           8. SHAXSIY KABINET VA LABORATORIYA TAHLILLARI
+           ========================================================= */
+        .cabinet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.5rem;
+        }
+
+        .cabinet-panel {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .appointment-card {
+            border: 1px solid var(--border-light);
+            border-left: 5px solid var(--teal-primary);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.85rem;
+            background: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .lab-card {
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1.15rem;
+            margin-bottom: 1rem;
+            background: var(--white);
+        }
+
+        .lab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+        }
+
+        .lab-status {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .lab-status.normal {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .lab-status.warn {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .range-bar-wrap {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            position: relative;
+            margin: 0.65rem 0;
+            overflow: hidden;
+        }
+
+        .range-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        /* =========================================================
+           9. MODAL OYNA VA 24/7 ONLINE MASLAHATCHI WIDGET
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 1.8rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeSlide 0.25s ease;
+        }
+
+        /* Floating 24/7 Assistant */
+        .floating-helper {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 500;
+        }
+
+        .helper-toggle-btn {
+            background: linear-gradient(135deg, var(--teal-primary), var(--navy-deep));
+            color: var(--white);
+            border: none;
+            padding: 0.85rem 1.3rem;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .helper-drawer {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            width: 340px;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+            display: none;
+        }
+
+        .helper-drawer.open {
+            display: block;
+            animation: fadeSlide 0.2s ease;
+        }
+
+        .helper-head {
+            background: var(--navy-deep);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .helper-body {
+            padding: 1rem;
+            font-size: 0.88rem;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--navy-deep);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #modal-ticket-content, #modal-ticket-content * { visibility: visible; }
+            #modal-ticket-content { position: fixed; left: 0; top: 0; width: 100%; }
+        }
+
+        @media (max-width: 960px) {
+            .hero-card, .services-layout, .booking-container, .cabinet-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .time-slots-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- YUQORI TEZ YORDAM VA ISH VAQTI PANELI -->
+    <div class="top-emergency-bar">
+        <div class="top-bar-inner">
+            <div class="live-status">
+                <span class="status-dot"></span>
+                <span>Klinika Ochiq • 24/7 Tez Yordam va Laboratoriya</span>
+            </div>
+            <div class="hotline-links">
+                <span>📍 Toshkent sh., Amir Temur shoh ko'chasi, 108-uy</span>
+                <span class="hotline-badge">🚑 Tez yordam: 103 | +998 71 200-00-00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASOSIY HEADER VA NAVIGATSIYA -->
+    <header class="main-header">
+        <div class="nav-container">
+            <div class="brand-logo" onclick="switchView('view-home')">
+                <div class="logo-mark">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2v20M2 12h20"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <strong>MEDLIFE</strong>
+                    <span>Ko'p Tarmoqli Zamonaviy Klinika</span>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" id="main-nav">
+                <button class="nav-btn active" data-view="view-home" onclick="switchView('view-home')">Bosh sahifa</button>
+                <button class="nav-btn" data-view="view-doctors" onclick="switchView('view-doctors')">Shifokorlar</button>
+                <button class="nav-btn" data-view="view-services" onclick="switchView('view-services')">
+                    Xizmatlar va Narxlar <span class="badge-count" id="nav-cart-badge">0</span>
+                </button>
+                <button class="nav-btn" data-view="view-booking" onclick="switchView('view-booking')">Qabulga yozilish</button>
+                <button class="nav-btn" data-view="view-cabinet" onclick="switchView('view-cabinet')">
+                    Shaxsiy kabinet <span class="badge-count" id="nav-app-badge">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+
+        <!-- =========================================================
+             1-BO'LIM: BOSH SAHIFA (HERO + SYMPTOM CHECKER)
+             ========================================================= -->
+        <section id="view-home" class="view-section active">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <div class="hero-pill">✨ Xalqaro ISO 9001 standartidagi tibbiy markaz</div>
+                    <h1>Sog'lig'ingiz — eng oliy qadriyatimizdir</h1>
+                    <p>Eng so'nggi avlod MRT, MSKT diagnostika uskunalari, tajribali oliy toifali shifokorlar va navbatsiz onlayn qabul tizimi bir joyda.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="switchView('view-booking')">📅 Qabulga yozilish</button>
+                        <button class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.25);" onclick="switchView('view-doctors')">👨‍⚕️ Shifokorlarni ko'rish</button>
+                    </div>
+                </div>
+
+                <div class="hero-stats-grid">
+                    <div class="stat-box">
+                        <strong>45+</strong>
+                        <span>Oliy toifali shifokorlar</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>15,000+</strong>
+                        <span>Sog'aygan bemorlar</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>99.2%</strong>
+                        <span>Bemorlar mamnuniyati</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>15 daq</strong>
+                        <span>Ekspress tahlil natijalari</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALOMATLAR BO'YICHA SHIFOKOR TOPISH (SYMPTOM CHECKER) -->
+            <div class="symptom-widget">
+                <div class="section-title-row">
+                    <div>
+                        <h2>🩺 Alomatlar bo'yicha shifokor topish</h2>
+                        <p>Sizni bezovta qilayotgan belgini tanlang — tizim kerakli mutaxassis va tayyorgarlik tavsiyasini beradi:</p>
+                    </div>
+                </div>
+
+                <div class="symptom-chips" id="symptom-chips"></div>
+
+                <div class="symptom-result-box" id="symptom-result">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+
+            <!-- KLINIKA AFZALLIKLARI -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3>Aniq Laboratoriya</h3>
+                    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;">Shveytsariya va Germaniya reaktivlari asosida 400 dan ortiq turdagi biokimyoviy va PZR tahlillar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Elektron Tibbiy Karta</h3>
+                    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;">Barcha tahlil natijalari va shifokor retseptlari shaxsiy kabinetingizda doimiy saqlanadi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚑</div>
+                    <h3>24/7 Tez Yordam</h3>
+                    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;">Shahar bo'ylab 15 daqiqa ichida yetib boruvchi reanimobil va uyga shifokor chaqirish xizmati.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Shaffof Narxlar</h3>
+                    <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.4rem;">Ortiqcha to'lovlarsiz, barcha ko'rik va diagnostika narxlarini oldindan hisoblash imkoniyati.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2-BO'LIM: SHIFOKORLAR KATALOGI
+             ========================================================= -->
+        <section id="view-doctors" class="view-section">
+            <div class="section-title-row">
+                <div>
+                    <h2>👨‍⚕️ Bizning Mutaxassis Shifokorlar</h2>
+                    <p>Ko'p yillik xalqaro tajribaga ega oliy toifali shifokorlar jamoasi</p>
+                </div>
+            </div>
+
+            <div class="filter-toolbar">
+                <div class="dept-filters" id="dept-filters"></div>
+                <input type="text" class="search-input" id="doctor-search" placeholder="🔍 Shifokor ismi yoki yo'nalishi..." oninput="renderDoctors()">
+            </div>
+
+            <div class="doctors-grid" id="doctors-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             3-BO'LIM: XIZMATLAR VA CHECK-UP KALKULYATORI
+             ========================================================= -->
+        <section id="view-services" class="view-section">
+            <div class="section-title-row">
+                <div>
+                    <h2>🧾 Tibbiy Xizmatlar va Narxlar Kalkulyatori</h2>
+                    <p>Kerakli diagnostika va tahlillarni savatchaga qo'shib umumiy qiymatni hisoblang</p>
+                </div>
+            </div>
+
+            <div class="services-layout">
+                <div class="services-list" id="services-list"></div>
+
+                <div class="calculator-card">
+                    <h3 style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>🧮 Xizmatlar Savatchasi</span>
+                        <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="clearCart()">Tozalash</button>
+                    </h3>
+                    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem;">Tanlangan diagnostika va tahlillar ro'yxati:</p>
+
+                    <div class="cart-items-list" id="cart-items-list"></div>
+
+                    <div class="calc-summary">
+                        <div class="calc-row">
+                            <span style="color:var(--text-muted);">Taxminiy vaqt:</span>
+                            <strong id="calc-time">0 daqiqa</strong>
+                        </div>
+                        <div class="calc-row">
+                            <span style="color:var(--text-muted);">Chegirma (Kompleks):</span>
+                            <strong style="color:var(--success);" id="calc-discount">0 so'm</strong>
+                        </div>
+                        <div class="calc-row" style="align-items:center;margin-top:0.35rem;">
+                            <strong>Jami to'lov:</strong>
+                            <span class="calc-total" id="calc-total">0 so'm</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width:100%;margin-top:1.15rem;" onclick="bookSelectedServices()">
+                        ✅ Tanlangan xizmatlarga yozilish
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4-BO'LIM: ONLAYN QABULGA YOZILISH
+             ========================================================= -->
+        <section id="view-booking" class="view-section">
+            <div class="section-title-row">
+                <div>
+                    <h2>📅 Onlayn Qabulga Yozilish</h2>
+                    <p>Navbat kutmasdan o'zingizga qulay vaqtni band qiling va elektron talon oling</p>
+                </div>
+            </div>
+
+            <div class="booking-container">
+                <form class="form-card" id="booking-form" onsubmit="submitBooking(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="book-dept">Bo'lim (Mutaxassislik)</label>
+                            <select id="book-dept" class="form-control" onchange="onDeptChange()"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-doctor">Shifokorni tanlang</label>
+                            <select id="book-doctor" class="form-control" onchange="updateTicketPreview()"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-date">Qabul sanasi</label>
+                            <input type="date" id="book-date" class="form-control" required onchange="renderTimeSlots(); updateTicketPreview();">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-phone">Telefon raqamingiz</label>
+                            <input type="tel" id="book-phone" class="form-control" placeholder="+998 90 123-45-67" required oninput="updateTicketPreview()">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Qabul vaqtini tanlang</label>
+                            <div class="time-slots-grid" id="time-slots-grid"></div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="book-name">Bemorning F.I.Sh.</label>
+                            <input type="text" id="book-name" class="form-control" placeholder="Masalan: Karimov Jasur Alisherovich" required oninput="updateTicketPreview()">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="book-notes">Shikoyat yoki qo'shimcha izoh (ixtiyoriy)</label>
+                            <textarea id="book-notes" class="form-control" rows="2" placeholder="Bezovta qilayotgan alomatlar yoki tanlangan tahlillar..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1.35rem;padding:0.85rem;">
+                        🎫 Qabulni Tasdiqlash va Elektron Talon Olish
+                    </button>
+                </form>
+
+                <!-- JONLI ELEKTRON TALON KO'RINISHI -->
+                <div class="ticket-preview-card">
+                    <div>
+                        <div class="ticket-header">
+                            <div>
+                                <span style="font-size:0.75rem;color:var(--teal-primary);font-weight:700;">ELEKTRON TALON NAMUNASI</span>
+                                <h3 style="font-size:1.25rem;">MEDLIFE KLINIKASI</h3>
+                            </div>
+                            <div style="background:var(--teal-primary);color:#fff;padding:6px 12px;border-radius:10px;font-weight:800;font-size:0.85rem;">
+                                E-CHEK
+                            </div>
+                        </div>
+
+                        <div class="ticket-row">
+                            <span>Bemor:</span>
+                            <strong id="prev-name">Kiritilmagan</strong>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Shifokor:</span>
+                            <strong id="prev-doc">—</strong>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Bo'lim:</span>
+                            <strong id="prev-dept">—</strong>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Sana va Vaqt:</span>
+                            <strong id="prev-datetime">—</strong>
+                        </div>
+                        <div class="ticket-row">
+                            <span>Ko'rik narxi:</span>
+                            <strong style="color:var(--teal-dark);" id="prev-price">0 so'm</strong>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:1.5rem;background:var(--white);padding:1rem;border-radius:12px;border:1px solid var(--border-light);display:flex;align-items:center;gap:1rem;">
+                        <!-- Dekorativ QR-kod SVG -->
+                        <svg width="56" height="56" viewBox="0 0 36 36" fill="#0f172a">
+                            <rect x="2" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="5" y="5" width="4" height="4"/>
+                            <rect x="24" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="27" y="5" width="4" height="4"/>
+                            <rect x="2" y="24" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="5" y="27" width="4" height="4"/>
+                            <rect x="15" y="4" width="4" height="4"/>
+                            <rect x="15" y="12" width="6" height="6"/>
+                            <rect x="24" y="16" width="4" height="8"/>
+                            <rect x="14" y="24" width="6" height="4"/>
+                            <rect x="26" y="28" width="6" height="6"/>
+                        </svg>
+                        <div style="font-size:0.8rem;color:var(--text-muted);">
+                            Qabulga kelganingizda ushbu elektron talonni registraturaga ko'rsating. Navbatsiz qabul kafolatlanadi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5-BO'LIM: SHAXSIY KABINET VA TAHLILLAR
+             ========================================================= -->
+        <section id="view-cabinet" class="view-section">
+            <div class="section-title-row">
+                <div>
+                    <h2>🗂️ Bemorning Shaxsiy Kabineti</h2>
+                    <p>Band qilingan qabullar va laboratoriya tahlillari natijalari</p>
+                </div>
+            </div>
+
+            <div class="cabinet-grid">
+                <!-- Mening qabullarim -->
+                <div class="cabinet-panel">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
+                        <h3>📅 Mening Qabullarim</h3>
+                        <button class="btn btn-primary" style="padding:0.45rem 0.9rem;font-size:0.82rem;" onclick="switchView('view-booking')">+ Yangi qabul</button>
+                    </div>
+                    <div id="my-appointments-list"></div>
+                </div>
+
+                <!-- Laboratoriya tahlillari -->
+                <div class="cabinet-panel">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
+                        <h3>🔬 Laboratoriya Tahlillari</h3>
+                        <span style="font-size:0.8rem;color:var(--teal-primary);font-weight:700;">Oxirgi yangilanish: Bugun</span>
+                    </div>
+                    <div id="lab-results-list"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ELEKTRON TALON VA TAHLIL MODALI -->
+    <div class="modal-backdrop" id="info-modal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-box" id="modal-ticket-content">
+            <div id="modal-body-inner"></div>
+            <div style="display:flex;gap:0.75rem;margin-top:1.35rem;justify-content:flex-end;">
+                <button class="btn btn-outline" onclick="window.print()">🖨️ Chop etish</button>
+                <button class="btn btn-primary" onclick="closeModal()">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24/7 ONLAYN MASLAHATCHI VA BMI KALKULYATOR WIDGET -->
+    <div class="floating-helper">
+        <div class="helper-drawer" id="helper-drawer">
+            <div class="helper-head">
+                <strong>🩺 MEDLIFE 24/7 Yordamchi</strong>
+                <button style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;" onclick="toggleHelper()">✕</button>
+            </div>
+            <div class="helper-body">
+                <p style="color:var(--text-muted);margin-bottom:0.75rem;">Tezkor savol yoki Tana Vazni Indeksi (BMI) kalkulyatori:</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.6rem;">
+                    <div>
+                        <label style="font-size:0.75rem;font-weight:600;">Bo'y (sm):</label>
+                        <input type="number" id="bmi-height" class="form-control" style="padding:0.45rem;" placeholder="175" value="175">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem;font-weight:600;">Vazn (kg):</label>
+                        <input type="number" id="bmi-weight" class="form-control" style="padding:0.45rem;" placeholder="72" value="72">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width:100%;padding:0.5rem;font-size:0.84rem;" onclick="calculateBMI()">BMI Hisoblash</button>
+                <div id="bmi-result" style="margin-top:0.65rem;padding:0.6rem;background:var(--teal-mint);border-radius:8px;font-size:0.82rem;color:var(--navy-deep);">
+                    Natija: <b>23.5</b> — Me'yoriy vazn ✅
+                </div>
+                <hr style="border:none;border-top:1px solid var(--border-light);margin:0.85rem 0;">
+                <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                    <button class="btn btn-outline" style="padding:0.45rem;font-size:0.8rem;justify-content:flex-start;" onclick="showToast('Klinika har kuni 24/7 rejimida ishlaydi!')">🕒 Ish vaqti qanday?</button>
+                    <button class="btn btn-outline" style="padding:0.45rem;font-size:0.8rem;justify-content:flex-start;" onclick="showToast('Qon tahlillari och qoringa (8-12 soat) topshiriladi.')">🩸 Qon tahliliga tayyorgarlik?</button>
+                </div>
+            </div>
+        </div>
+        <button class="helper-toggle-btn" onclick="toggleHelper()">
+            <span>💬 24/7 Maslahatchi & BMI</span>
+        </button>
+    </div>
+
+    <!-- XABARNOMA TOAST -->
+    <div class="toast-msg" id="toast-msg"></div>
+
+    <script>
+        /* =========================================================
+           1. KLINIKA MA'LUMOTLAR BAZASI (SHIFOKORLAR, ALOMATLAR, XIZMATLAR)
+           ========================================================= */
+        const DOCTORS_DATA = [
+            {
+                id: 'doc1',
+                name: 'Dr. Azizbek Rahimov',
+                spec: 'Kardiolog',
+                exp: '16 yil',
+                rating: '4.9',
+                price: 180000,
+                days: 'Du, Cho, Ju',
+                degree: 'Tibbiyot fanlari nomzodi',
+                color: '#0d9488'
+            },
+            {
+                id: 'doc2',
+                name: 'Dr. Malika Karimova',
+                spec: 'Nevrolog',
+                exp: '12 yil',
+                rating: '4.9',
+                price: 160000,
+                days: 'Se, Pa, Sha',
+                degree: 'Oliy toifali shifokor',
+                color: '#0284c7'
+            },
+            {
+                id: 'doc3',
+                name: 'Dr. Sardor Toshmatov',
+                spec: 'Jarroh',
+                exp: '19 yil',
+                rating: '5.0',
+                price: 200000,
+                days: 'Har kuni',
+                degree: 'Professor, Bosh jarroh',
+                color: '#0f766e'
+            },
+            {
+                id: 'doc4',
+                name: 'Dr. Nilufar Sobirova',
+                spec: 'Pediatr',
+                exp: '11 yil',
+                rating: '4.9',
+                price: 140000,
+                days: 'Du, Se, Cho, Ju',
+                degree: 'Oliy toifali bolalar shifokori',
+                color: '#10b981'
+            },
+            {
+                id: 'doc5',
+                name: 'Dr. Jamshid Alimov',
+                spec: 'Stomatolog',
+                exp: '9 yil',
+                rating: '4.8',
+                price: 130000,
+                days: 'Se, Pa, Sha',
+                degree: 'Implantolog-ortoped',
+                color: '#0891b2'
+            },
+            {
+                id: 'doc6',
+                name: 'Dr. Dilnoza Yusupova',
+                spec: 'Oftalmolog',
+                exp: '14 yil',
+                rating: '4.9',
+                price: 150000,
+                days: 'Du, Cho, Sha',
+                degree: 'Lazer jarrohlik mutaxassisi',
+                color: '#0d9488'
+            },
+            {
+                id: 'doc7',
+                name: 'Dr. Rustam Qodirov',
+                spec: 'Terapevt',
+                exp: '15 yil',
+                rating: '4.8',
+                price: 120000,
+                days: 'Har kuni',
+                degree: 'Oliy toifali terapevt',
+                color: '#0369a1'
+            },
+            {
+                id: 'doc8',
+                name: 'Dr. Sevara Nazarova',
+                spec: 'Endokrinolog',
+                exp: '13 yil',
+                rating: '5.0',
+                price: 170000,
+                days: 'Du, Se, Pa',
+                degree: 'Gormonal tizim mutaxassisi',
+                color: '#059669'
+            }
+        ];
+
+        const SYMPTOMS_DATA = [
+            {
+                id: 'sym1',
+                label: '❤️ Yurak urishi tezlashishi / Ko\'krak og\'rig\'i',
+                spec: 'Kardiolog',
+                docId: 'doc1',
+                tip: 'Ko\'rikdan 2 soat oldin kofe va achchiq choy ichmang. Qon bosimingizni o\'lchab keling.'
+            },
+            {
+                id: 'sym2',
+                label: '🧠 Bosh og\'rig\'i / Bosh aylanishi / Uyqusizlik',
+                spec: 'Nevrolog',
+                docId: 'doc2',
+                tip: 'Oldingi MRT yoki EEG xulosalaringiz bo\'lsa, o\'zingiz bilan olib keling.'
+            },
+            {
+                id: 'sym3',
+                label: '👶 Bolalarda isitma / Yo\'tal / Holsizlik',
+                spec: 'Pediatr',
+                docId: 'doc4',
+                tip: 'Bolaning tana haroratini nazorat qiling va ko\'proq iliq suyuqlik ichiring.'
+            },
+            {
+                id: 'sym4',
+                label: '🦷 Tish og\'rig\'i / Milk qonashi',
+                spec: 'Stomatolog',
+                docId: 'doc5',
+                tip: 'Ko\'rikdan oldin og\'riq qoldiruvchi dori ichmaslikka harakat qiling (tashxis aniq bo\'lishi uchun).'
+            },
+            {
+                id: 'sym5',
+                label: '👁️ Ko\'z xiralashishi / Achishishi',
+                spec: 'Oftalmolog',
+                docId: 'doc6',
+                tip: 'Kontakt linzalardan foydalansangiz, ko\'rikdan 3 soat oldin yechib qo\'ying.'
+            },
+            {
+                id: 'sym6',
+                label: '⚡ Doimiy charchoq / Vazn o\'zgarishi',
+                spec: 'Endokrinolog',
+                docId: 'doc8',
+                tip: 'Qondagi qand va gormonlar tahlili uchun ertalab och qoringa kelish tavsiya etiladi.'
+            }
+        ];
+
+        const SERVICES_DATA = [
+            { id: 'srv1', cat: 'Diagnostika', name: 'Bosh miya MRT (1.5 Tesla)', desc: 'Yuqori aniqlikdagi magnit-rezonans tomografiya', price: 420000, time: 25 },
+            { id: 'srv2', cat: 'Kardiologiya', name: 'EKG + Exokardiografiya (Yurak UZI)', desc: 'Yurak faoliyatini to\'liq tekshirish', price: 210000, time: 20 },
+            { id: 'srv3', cat: 'Laboratoriya', name: 'Umumiy kengaytirilgan qon tahlili', desc: '28 ta ko\'rsatkich bo\'yicha avtomatik tahlil', price: 75000, time: 15 },
+            { id: 'srv4', cat: 'Diagnostika', name: 'Ichki a\'zolar kompleks UZI', desc: 'Jigar, o\'t pufagi, buyrak va oshqozon osti bezi', price: 160000, time: 20 },
+            { id: 'srv5', cat: 'Laboratoriya', name: 'Vitamin D va Gormonlar paneli', desc: 'Qalqonsimon bez va umumiy immunitet tahlili', price: 240000, time: 15 },
+            { id: 'srv6', cat: 'Check-Up', name: 'To\'liq "Sog\'lom Hayot" Check-Up paketi', desc: 'Terapevt, Kardiolog, UZI, EKG va 15 ta tahlil', price: 690000, time: 60 }
+        ];
+
+        const LAB_RESULTS_SAMPLE = [
+            {
+                title: 'Gemoglobin (HGB)',
+                date: '10.12.2026',
+                value: '142 g/L',
+                norm: '120 – 160 g/L',
+                percent: 65,
+                status: 'normal',
+                statusText: 'Me\'yorda',
+                note: 'Qondagi kislorod tashuvchi oqsil miqdori ideal darajada.'
+            },
+            {
+                title: 'Vitamin D (25-OH)',
+                date: '10.12.2026',
+                value: '22 ng/mL',
+                norm: '30 – 100 ng/mL',
+                percent: 28,
+                status: 'warn',
+                statusText: 'Biroz past',
+                note: 'Kuz-qish mavsumida Vitamin D3 qabul qilish uchun Endokrinolog maslahati tavsiya etiladi.'
+            },
+            {
+                title: 'Qondagi qand (Glyukoza)',
+                date: '10.12.2026',
+                value: '4.9 mmol/L',
+                norm: '3.9 – 5.8 mmol/L',
+                percent: 52,
+                status: 'normal',
+                statusText: 'Me\'yorda',
+                note: 'Uglevod almashinuvi barqaror.'
+            }
+        ];
+
+        /* =========================================================
+           2. HOLAT (STATE) VA LOCALSTORAGE BOSHQARUVI
+           ========================================================= */
+        let selectedSymptomId = 'sym1';
+        let activeDeptFilter = 'Barchasi';
+        let serviceCart = [];
+        let selectedTimeSlot = '10:00';
+        let appointments = JSON.parse(localStorage.getItem('medlife_appointments') || '[]');
+
+        function formatUZS(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast-msg');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3200);
+        }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.view === viewId);
+            });
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewId === 'view-cabinet') renderAppointments();
+        }
+
+        /* =========================================================
+           3. SYMPTOM CHECKER (ALOMATLAR BO'YICHA TAVSIYA)
+           ========================================================= */
+        function renderSymptomChecker() {
+            const chipsBox = document.getElementById('symptom-chips');
+            chipsBox.innerHTML = '';
+            SYMPTOMS_DATA.forEach(sym => {
+                const btn = document.createElement('button');
+                btn.className = 'symptom-chip' + (sym.id === selectedSymptomId ? ' selected' : '');
+                btn.textContent = sym.label;
+                btn.onclick = () => {
+                    selectedSymptomId = sym.id;
+                    renderSymptomChecker();
+                };
+                chipsBox.appendChild(btn);
+            });
+
+            const current = SYMPTOMS_DATA.find(s => s.id === selectedSymptomId);
+            const doc = DOCTORS_DATA.find(d => d.id === current.docId);
+            const resBox = document.getElementById('symptom-result');
+            resBox.innerHTML = `
+                <div class="rec-info">
+                    <span style="font-size:0.78rem;font-weight:700;color:var(--teal-primary);text-transform:uppercase;">Tavsiya etilgan mutaxassis:</span>
+                    <h3>${current.spec} — ${doc.name} (${doc.exp} tajriba)</h3>
+                    <div class="rec-tips">💡 <b>Tayyorgarlik tavsiyasi:</b> ${current.tip}</div>
+                </div>
+                <button class="btn btn-primary" onclick="quickBookDoctor('${doc.id}')">
+                    📅 ${doc.name} qabuliga yozilish
+                </button>
+            `;
+        }
+
+        /* =========================================================
+           4. SHIFOKORLAR KATALOGI VA CUSTOM SVG AVATARLAR
+           ========================================================= */
+        function getDoctorAvatarSVG(color) {
+            return `
+                <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="22" r="12" fill="${color}" opacity="0.85"/>
+                    <path d="M14 56c0-10 8-17 18-17s18 7 18 17" fill="${color}"/>
+                    <path d="M26 39l6 9 6-9" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="32" cy="52" r="2" fill="#ffffff"/>
+                </svg>
+            `;
+        }
+
+        function renderDeptFilters() {
+            const specs = ['Barchasi', ...new Set(DOCTORS_DATA.map(d => d.spec))];
+            const container = document.getElementById('dept-filters');
+            container.innerHTML = '';
+            specs.forEach(sp => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-pill' + (sp === activeDeptFilter ? ' active' : '');
+                btn.textContent = sp;
+                btn.onclick = () => {
+                    activeDeptFilter = sp;
+                    renderDeptFilters();
+                    renderDoctors();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderDoctors() {
+            const query = document.getElementById('doctor-search').value.toLowerCase().trim();
+            const grid = document.getElementById('doctors-grid');
+            grid.innerHTML = '';
+
+            const filtered = DOCTORS_DATA.filter(d => {
+                const matchDept = activeDeptFilter === 'Barchasi' || d.spec === activeDeptFilter;
+                const matchQuery = d.name.toLowerCase().includes(query) || d.spec.toLowerCase().includes(query);
+                return matchDept && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:2rem;">So'rovingiz bo'yicha shifokor topilmadi.</p>`;
+                return;
+            }
+
+            filtered.forEach(doc => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="doc-top">
+                            <div class="doc-avatar">${getDoctorAvatarSVG(doc.color)}</div>
+                            <div>
+                                <span class="doc-spec-tag">${doc.spec}</span>
+                                <div class="doc-name">${doc.name}</div>
+                                <div style="font-size:0.78rem;color:var(--text-muted);">${doc.degree}</div>
+                            </div>
+                        </div>
+                        <div class="doc-meta">
+                            <div><span>Tajriba</span><strong>${doc.exp}</strong></div>
+                            <div><span>Reyting</span><strong>⭐ ${doc.rating} / 5.0</strong></div>
+                            <div><span>Qabul kunlari</span><strong>${doc.days}</strong></div>
+                            <div><span>Ko'rik narxi</span><strong style="color:var(--teal-dark);">${formatUZS(doc.price)}</strong></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;" onclick="quickBookDoctor('${doc.id}')">
+                        📅 Qabulga yozilish
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           5. XIZMATLAR VA CHECK-UP KALKULYATORI
+           ========================================================= */
+        function renderServices() {
+            const list = document.getElementById('services-list');
+            list.innerHTML = '';
+            SERVICES_DATA.forEach(srv => {
+                const inCart = serviceCart.some(item => item.id === srv.id);
+                const div = document.createElement('div');
+                div.className = 'service-item' + (inCart ? ' in-cart' : '');
+                div.innerHTML = `
+                    <div>
+                        <div class="srv-cat">${srv.cat} • ⏱️ ${srv.time} daqiqa</div>
+                        <div class="srv-title">${srv.name}</div>
+                        <div class="srv-desc">${srv.desc}</div>
+                    </div>
+                    <div class="srv-price-box">
+                        <span class="srv-price">${formatUZS(srv.price)}</span>
+                        <button class="btn ${inCart ? 'btn-danger-soft' : 'btn-outline'}" onclick="toggleServiceCart('${srv.id}')">
+                            ${inCart ? '✕ Olib tashlash' : '+ Qo\'shish'}
+                        </button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+            updateCartUI();
+        }
+
+        function toggleServiceCart(srvId) {
+            const idx = serviceCart.findIndex(i => i.id === srvId);
+            if (idx > -1) {
+                serviceCart.splice(idx, 1);
+            } else {
+                const item = SERVICES_DATA.find(s => s.id === srvId);
+                serviceCart.push(item);
+                showToast(`"${item.name}" savatchaga qo'shildi`);
+            }
+            renderServices();
+        }
+
+        function clearCart() {
+            serviceCart = [];
+            renderServices();
+        }
+
+        function updateCartUI() {
+            document.getElementById('nav-cart-badge').textContent = serviceCart.length;
+            const listEl = document.getElementById('cart-items-list');
+            listEl.innerHTML = '';
+
+            if (serviceCart.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:1.5rem 0;font-size:0.86rem;">Savatcha bo'sh. Chap tomondan xizmatlarni tanlang.</div>`;
+                document.getElementById('calc-time').textContent = '0 daqiqa';
+                document.getElementById('calc-discount').textContent = "0 so'm";
+                document.getElementById('calc-total').textContent = "0 so'm";
+                return;
+            }
+
+            let rawSum = 0;
+            let totalTime = 0;
+            serviceCart.forEach(item => {
+                rawSum += item.price;
+                totalTime += item.time;
+                const row = document.createElement('div');
+                row.className = 'cart-row';
+                row.innerHTML = `
+                    <span>${item.name}</span>
+                    <strong>${formatUZS(item.price)}</strong>
+                `;
+                listEl.appendChild(row);
+            });
+
+            // 3 va undan ortiq xizmat tanlansa 10% kompleks chegirma
+            const discount = serviceCart.length >= 3 ? Math.round(rawSum * 0.1) : 0;
+            const finalSum = rawSum - discount;
+
+            document.getElementById('calc-time').textContent = `${totalTime} daqiqa`;
+            document.getElementById('calc-discount').textContent = discount > 0 ? `-${formatUZS(discount)} (10%)` : "0 so'm (3+ xizmatga 10%)";
+            document.getElementById('calc-total').textContent = formatUZS(finalSum);
+        }
+
+        function bookSelectedServices() {
+            if (serviceCart.length === 0) {
+                showToast('Avval kamida bitta tibbiy xizmatni tanlang!');
+                return;
+            }
+            const names = serviceCart.map(s => s.name).join(', ');
+            switchView('view-booking');
+            document.getElementById('book-notes').value = `Tanlangan xizmatlar: ${names}`;
+            showToast('Xizmatlar qabul formasiga o\'tkazildi!');
+        }
+
+        /* =========================================================
+           6. ONLAYN QABULGA YOZILISH VA ELEKTRON TALON
+           ========================================================= */
+        function initBookingForm() {
+            const deptSelect = document.getElementById('book-dept');
+            const specs = [...new Set(DOCTORS_DATA.map(d => d.spec))];
+            deptSelect.innerHTML = specs.map(s => `<option value="${s}">${s}</option>`).join('');
+
+            // Bugungi sanani o'rnatish
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('book-date');
+            dateInput.value = today;
+            dateInput.min = today;
+
+            onDeptChange();
+            renderTimeSlots();
+        }
+
+        function onDeptChange() {
+            const dept = document.getElementById('book-dept').value;
+            const docSelect = document.getElementById('book-doctor');
+            const docs = DOCTORS_DATA.filter(d => d.spec === dept);
+            docSelect.innerHTML = docs.map(d => `<option value="${d.id}">${d.name} (${formatUZS(d.price)})</option>`).join('');
+            updateTicketPreview();
+        }
+
+        function quickBookDoctor(docId) {
+            const doc = DOCTORS_DATA.find(d => d.id === docId);
+            if (!doc) return;
+            switchView('view-booking');
+            document.getElementById('book-dept').value = doc.spec;
+            onDeptChange();
+            document.getElementById('book-doctor').value = doc.id;
+            updateTicketPreview();
+        }
+
+        function renderTimeSlots() {
+            const slots = ['09:00', '09:30', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+            const bookedMock = ['09:30', '14:00'];
+            const container = document.getElementById('time-slots-grid');
+            container.innerHTML = '';
+
+            slots.forEach(time => {
+                const isBooked = bookedMock.includes(time);
+                const btn = document.createElement('div');
+                btn.className = 'time-slot' + (isBooked ? ' booked' : '') + (time === selectedTimeSlot && !isBooked ? ' selected' : '');
+                btn.textContent = time;
+                if (!isBooked) {
+                    btn.onclick = () => {
+                        selectedTimeSlot = time;
+                        renderTimeSlots();
+                        updateTicketPreview();
+                    };
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function updateTicketPreview() {
+            const docId = document.getElementById('book-doctor').value;
+            const doc = DOCTORS_DATA.find(d => d.id === docId) || DOCTORS_DATA[0];
+            const name = document.getElementById('book-name').value.trim() || 'Kiritilmagan';
+            const date = document.getElementById('book-date').value || '—';
+
+            document.getElementById('prev-name').textContent = name;
+            document.getElementById('prev-doc').textContent = doc.name;
+            document.getElementById('prev-dept').textContent = doc.spec;
+            document.getElementById('prev-datetime').textContent = `${date} | ${selectedTimeSlot}`;
+            document.getElementById('prev-price').textContent = formatUZS(doc.price);
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const docId = document.getElementById('book-doctor').value;
+            const doc = DOCTORS_DATA.find(d => d.id === docId);
+            const patientName = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const date = document.getElementById('book-date').value;
+            const notes = document.getElementById('book-notes').value.trim();
+
+            const ticketId = 'ML-' + Math.floor(100000 + Math.random() * 900000);
+            const newApp = {
+                ticketId,
+                patientName,
+                phone,
+                doctorName: doc.name,
+                spec: doc.spec,
+                date,
+                time: selectedTimeSlot,
+                price: doc.price,
+                notes
+            };
+
+            appointments.unshift(newApp);
+            localStorage.setItem('medlife_appointments', JSON.stringify(appointments));
+            updateCabinetBadges();
+            openTicketModal(newApp);
+            showToast('Qabul muvaffaqiyatli tasdiqlandi! Talon yaratildi.');
+        }
+
+        /* =========================================================
+           7. SHAXSIY KABINET VA TAHLILLAR
+           ========================================================= */
+        function updateCabinetBadges() {
+            document.getElementById('nav-app-badge').textContent = appointments.length;
+        }
+
+        function renderAppointments() {
+            const list = document.getElementById('my-appointments-list');
+            list.innerHTML = '';
+
+            if (appointments.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align:center;padding:2rem 1rem;color:var(--text-muted);">
+                        <p style="margin-bottom:1rem;">Sizda hozircha faol qabullar mavjud emas.</p>
+                        <button class="btn btn-primary" onclick="switchView('view-booking')">Qabulga yozilish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            appointments.forEach((app, idx) => {
+                const card = document.createElement('div');
+                card.className = 'appointment-card';
+                card.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:0.78rem;font-weight:800;color:var(--teal-primary);">TALON #${app.ticketId}</span>
+                        <span style="font-size:0.8rem;font-weight:700;background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:6px;">Tasdiqlangan</span>
+                    </div>
+                    <strong style="font-size:1.02rem;">${app.doctorName} (${app.spec})</strong>
+                    <div style="font-size:0.85rem;color:var(--navy-slate);">📅 ${app.date} • ⏰ ${app.time} • 👤 ${app.patientName}</div>
+                    <div style="display:flex;gap:0.5rem;margin-top:0.4rem;">
+                        <button class="btn btn-outline" style="padding:0.4rem 0.8rem;font-size:0.8rem;" onclick="openTicketModalByIndex(${idx})">🎫 Talonni ochish</button>
+                        <button class="btn btn-danger-soft" style="padding:0.4rem 0.8rem;font-size:0.8rem;" onclick="cancelAppointment(${idx})">Bekor qilish</button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function cancelAppointment(idx) {
+            appointments.splice(idx, 1);
+            localStorage.setItem('medlife_appointments', JSON.stringify(appointments));
+            updateCabinetBadges();
+            renderAppointments();
+            showToast('Qabul bekor qilindi.');
+        }
+
+        function renderLabResults() {
+            const container = document.getElementById('lab-results-list');
+            container.innerHTML = '';
+            LAB_RESULTS_SAMPLE.forEach(lab => {
+                const barColor = lab.status === 'normal' ? '#10b981' : '#f59e0b';
+                const card = document.createElement('div');
+                card.className = 'lab-card';
+                card.innerHTML = `
+                    <div class="lab-top">
+                        <strong>${lab.title}</strong>
+                        <span class="lab-status ${lab.status}">${lab.statusText}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                        <span>Natija: <strong style="color:var(--navy-deep);">${lab.value}</strong></span>
+                        <span style="color:var(--text-muted);">Me'yor: ${lab.norm}</span>
+                    </div>
+                    <div class="range-bar-wrap">
+                        <div class="range-bar-fill" style="width:${lab.percent}%;background:${barColor};"></div>
+                    </div>
+                    <p style="font-size:0.82rem;color:var(--navy-slate);">${lab.note}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           8. MODAL OYNA VA 24/7 BMI KALKULYATORI
+           ========================================================= */
+        function openTicketModalByIndex(idx) {
+            openTicketModal(appointments[idx]);
+        }
+
+        function openTicketModal(app) {
+            const body = document.getElementById('modal-body-inner');
+            body.innerHTML = `
+                <div style="text-align:center;border-bottom:2px dashed var(--border-light);padding-bottom:1rem;margin-bottom:1rem;">
+                    <span style="background:var(--teal-mint);color:var(--teal-dark);padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:700;">MEDLIFE ELEKTRON TALON</span>
+                    <h2 style="margin-top:0.5rem;font-size:1.5rem;">#${app.ticketId}</h2>
+                </div>
+                <div class="ticket-row"><span>Bemor:</span><strong>${app.patientName}</strong></div>
+                <div class="ticket-row"><span>Telefon:</span><strong>${app.phone}</strong></div>
+                <div class="ticket-row"><span>Mutaxassis:</span><strong>${app.doctorName} (${app.spec})</strong></div>
+                <div class="ticket-row"><span>Sana va Vaqt:</span><strong>${app.date} | ${app.time}</strong></div>
+                <div class="ticket-row"><span>To'lov summasi:</span><strong style="color:var(--teal-dark);">${formatUZS(app.price)}</strong></div>
+                ${app.notes ? `<div style="margin-top:0.75rem;font-size:0.82rem;background:var(--bg-body);padding:0.65rem;border-radius:8px;"><b>Izoh:</b> ${app.notes}</div>` : ''}
+            `;
+            document.getElementById('info-modal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('info-modal').classList.remove('open');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'info-modal') closeModal();
+        }
+
+        function toggleHelper() {
+            document.getElementById('helper-drawer').classList.toggle('open');
+        }
+
+        function calculateBMI() {
+            const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+            const w = parseFloat(document.getElementById('bmi-weight').value);
+            if (!h || !w || h <= 0 || w <= 0) {
+                showToast('Iltimos, bo\'y va vaznni to\'g\'ri kiriting!');
+                return;
+            }
+            const bmi = (w / (h * h)).toFixed(1);
+            let status = 'Me\'yoriy vazn ✅';
+            if (bmi < 18.5) status = 'Vazn yetishmovchiligi ⚠️';
+            else if (bmi >= 25 && bmi < 30) status = 'Ortiqcha vazn ⚠️';
+            else if (bmi >= 30) status = 'Semizlik darajasi (Endokrinolog ko\'rigi tavsiya etiladi) ❗';
+
+            document.getElementById('bmi-result').innerHTML = `Natija: <b>${bmi}</b> — ${status}`;
+        }
+
+        // Dastlabki ishga tushirish
+        renderSymptomChecker();
+        renderDeptFilters();
+        renderDoctors();
+        renderServices();
+        initBookingForm();
+        renderLabResults();
+        updateCabinetBadges();
+    </script>
+</body>
+</html>
